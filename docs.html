@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КТП та критерії — IT &amp; STEM Нотатник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">&lt;IT/&gt;</span>
+        <span>IT &amp; STEM</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="posts.html">Публікації</a></li>
+        <li><a href="projects.html">STEM-проєкти</a></li>
+        <li><a href="docs.html">КТП та критерії</a></li>
+        <li><a href="schedule.html">Розклад</a></li>
+        <li><a href="classroom.html">Google Класи</a></li>
+        <li><a href="about.html">Про мене</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Змінити тему">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-title"><h1>КТП, критерії оцінювання та Google Класи</h1><p>Усі навчальні матеріали в одному місці.</p></div>
+    <div class="section-head"><h2>Календарно-тематичні планування</h2></div>
+    <div class="filter-pills" id="ktp-tabs" style="margin-bottom:14px;"></div>
+    <div id="ktp-view"></div>
+
+    <div class="section-head"><h2>Критерії оцінювання</h2></div>
+    <div class="filter-pills" id="crit-tabs" style="margin-bottom:14px;">
+      <button class="pill active" data-mode="robotics">Робототехніка (МОН № 722)</button>
+      <button class="pill" data-mode="stem">STEM (адаптована 12-бальна)</button>
+    </div>
+    <div id="crit-view"></div>
+
+    <div class="section-head"><h2>Google Класи</h2></div>
+    <div id="classroom-docs"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 IT &amp; STEM Нотатник • Максим Луговий</span>
+      <span>Інформатика • STEM • Робототехніка</span>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

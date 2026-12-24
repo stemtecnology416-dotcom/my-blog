@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Розклад — IT & STEM Нотатник</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .schedule-fixed table {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+    }
+    .schedule-fixed th:first-child,
+    .schedule-fixed td:first-child {
+      width: 68px;
+      text-align: center;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .schedule-fixed th:not(:first-child),
+    .schedule-fixed td:not(:first-child) {
+      width: calc((100% - 68px) / 8);
+      padding: 6px;
+      vertical-align: middle;
+      text-align: center;
+    }
+    .slot-empty {
+      color: var(--muted);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-card {
+      width: 100%;
+      height: 64px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(2, 132, 199, 0.18);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .slot-card strong {
+      font-weight: 700;
+      display: block;
+    }
+    .slot-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .slot-frac {
+      width: 100%;
+      height: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .slot-half {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.1;
+      padding: 2px 4px;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid rgba(2, 132, 199, 0.15);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-half.empty {
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--border);
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .slot-half b {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-badge"><IT/></span>
+        <span>IT & STEM</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="posts.html">Публікації</a></li>
+        <li><a href="projects.html">STEM-проєкти</a></li>
+        <li><a href="docs.html">КТП та критерії</a></li>
+        <li><a href="schedule.html" class="active">Розклад</a></li>
+        <li><a href="classroom.html">Google Класи</a></li>
+        <li><a href="about.html">Про мене</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Змінити тему">🌙</button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Розклад занять</h1>
+      <p>Учитель Луговий Максим. У клітинках із чергуванням: <strong>Ч</strong> — чисельник, <strong>З</strong> — знаменник.</p>
+    </div>
+
+    <div class="table-wrap schedule-fixed" id="fixed-schedule"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© 2026 IT & STEM Нотатник • Максим Луговий</span>
+      <span>Інформатика • STEM • Робототехніка</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function renderUniformSchedule() {
+      const container = document.getElementById("fixed-schedule");
+      if (!container) return;
+
+      const times = [
+        { n: 1, t: "8:15 – 9:00" },
+        { n: 2, t: "9:10 – 9:55" },
+        { n: 3, t: "10:05 – 10:50" },
+        { n: 4, t: "11:00 – 11:45" },
+        { n: 5, t: "12:05 – 12:50" },
+        { n: 6, t: "13:10 – 13:55" },
+        { n: 7, t: "14:10 – 14:55" },
+        { n: 8, t: "15:00 – 15:45" }
+      ];
+
+      const days = {
+        "Пн": {
+          1: { s: "Робототехніка", c: "7-В" },
+          2: { s: "STEM", c: "6-В" },
+          5: { num: null, den: "STEM • 6-В" },
+          6: { s: "Робототехніка", c: "7-Б" },
+          7: { s: "Робототехніка", c: "7-А" }
+        },
+        "Вт": {
+          1: { s: "Інформатика", c: "4-А" },
+          2: { s: "Інформатика", c: "4-В" },
+          3: { s: "Інформатика", c: "7-Б" },
+          4: { s: "STEM", c: "5-А" },
+          5: { s: "Інформатика", c: "6-А" },
+          6: { num: null, den: "STEM • 7-А" },
+          7: { num: "STEM • 7-Г", den: "STEM • 7-В" }
+        },
+        "Ср": {
+          3: { s: "STEM", c: "5-В" },
+          4: { s: "Інформатика", c: "6-В" },
+          5: { s: "Інформатика", c: "6-Б" },
+          6: { num: "STEM • 7-Б", den: null }
+        },
+        "Чт": {
+          2: { s: "Інформатика", c: "4-Б" },
+          3: { s: "STEM", c: "5-А" },
+          4: { s: "Робототехніка", c: "6-В" },
+          5: { s: "Робототехніка", c: "6-А" },
+          6: { num: null, den: "STEM • 5-Б" },
+          7: { s: "Робототехніка", c: "6-Б" }
+        },
+        "Пт": {
+          1: { s: "Інформатика", c: "5-Б" },
+          2: { s: "Інформатика", c: "5-А" },
+          3: { s: "Інформатика", c: "5-В" },
+          4: { s: "STEM", c: "5-В" },
+          5: { s: "Робототехніка", c: "7-Г" },
+          6: { s: "STEM", c: "5-Б" },
+          7: { s: "Інформатика", c: "7-А" }
+        }
+      };
+
+      const thead = `<thead><tr><th>День</th>${times.map(x => `<th>${x.n} урок<br><small style="font-weight:400;">${x.t}</small></th>`).join("")}</tr></thead>`;
+      const tbody = Object.entries(days).map(([day, slots]) => {
+        const tds = times.map(x => {
+          const item = slots[x.n];
+          if (!item) return `<td><div class="slot-empty">—</div></td>`;
+          if ("num" in item || "den" in item) {
+            const top = item.num
+              ? `<div class="slot-half"><b>Ч:</b> ${item.num}</div>`
+              : `<div class="slot-half empty"><b>Ч:</b> —</div>`;
+            const bot = item.den
+              ? `<div class="slot-half"><b>З:</b> ${item.den}</div>`
+              : `<div class="slot-half empty"><b>З:</b> —</div>`;
+            return `<td><div class="slot-frac">${top}${bot}</div></td>`;
+          }
+          return `<td><div class="slot-card"><strong>${item.s}</strong><span>${item.c}</span></div></td>`;
+        }).join("");
+        return `<tr><th>${day}</th>${tds}</tr>`;
+      }).join("");
+
+      container.innerHTML = `<table>${thead}<tbody>${tbody}</tbody></table>`;
+    })();
+  </script>
+</body>
+</html>
