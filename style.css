@@ -594,7 +594,7 @@ body::after {
   border: 2px solid var(--accent);
   box-shadow: var(--shadow);
   background: var(--surface);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .avatar-svg-wrap:hover {
