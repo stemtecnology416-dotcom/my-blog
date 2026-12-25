@@ -277,3 +277,8 @@ function renderPostCard(post) {
     </article>
   `;
 }
+if (!document.querySelector(".bg-grid-overlay")) {
+  const g = document.createElement("div");
+  g.className = "bg-grid-overlay";
+  document.body.prepend(g);
+}
