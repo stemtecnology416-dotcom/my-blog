@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.prepend(g);
 }
   if (mainEl) mainEl.classList.add("page-anim");
-
+if (mainEl) {
+  mainEl.style.paddingTop = window.innerWidth <= 820 ? "40px" : "56px";
+}
   // Smooth page transition on internal links
   document.querySelectorAll('a[href$=".html"], a[href^="post.html?"]').forEach(link => {
     link.addEventListener("click", e => {
