@@ -7,6 +7,11 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const mainEl = document.querySelector("main");
+  if (!document.querySelector(".bg-grid-overlay")) {
+  const g = document.createElement("div");
+  g.className = "bg-grid-overlay";
+  document.body.prepend(g);
+}
   if (mainEl) mainEl.classList.add("page-anim");
 
   // Smooth page transition on internal links
@@ -156,7 +161,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="card-meta" style="justify-content:flex-start;gap:12px;">
             <span class="badge">${post.category}</span>
             <span>${post.date}</span>
-            <span>• ${post.readTime}</span>
           </div>
           <h1>${post.title}</h1>
         </div>
@@ -271,14 +275,8 @@ function renderPostCard(post) {
       <h3><a href="post.html?id=${post.id}">${post.title}</a></h3>
       <p>${post.excerpt}</p>
       <div class="card-footer">
-        <span style="color:var(--muted);font-weight:400;">${post.readTime}</span>
         <a href="post.html?id=${post.id}">Читати →</a>
       </div>
     </article>
   `;
-}
-if (!document.querySelector(".bg-grid-overlay")) {
-  const g = document.createElement("div");
-  g.className = "bg-grid-overlay";
-  document.body.prepend(g);
 }
